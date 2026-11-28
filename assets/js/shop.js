@@ -4,7 +4,7 @@
     { id: 'main', name: 'Pendentif Main d’émeraude', category: 'Pendentif · Pièce manifeste', meta: 'Or ciselé, émeraude naturelle de Swat', price: 490, image: 'assets/produits/main.jpg', section: 'colliers', stripe: '' },
     { id: 'cage', name: 'Collier Cage spirale', category: 'Collier', meta: 'Argent, émeraude libre dans la cage', price: 320, image: 'assets/produits/cage.jpg', section: 'colliers', stripe: '' },
     { id: 'goutte', name: 'Pendentif Émeraude filée', category: 'Pendentif', meta: 'Fil d’or, émeraude taille émeraude', price: 410, image: 'assets/produits/goutte.jpg', section: 'colliers', stripe: '' },
-    { id: 'branche', name: 'Bague Branche', category: 'Bague', meta: 'Or, monture en branches, émeraude sertie', price: 540, image: 'assets/produits/branche.jpg', section: 'bagues', stripe: '' },
+    { id: 'branche', name: 'Bague Branche', category: 'Bague', meta: 'Argent, monture végétale, émeraude sertie', price: 540, image: 'assets/produits/branche.jpg', section: 'bagues', stripe: '' },
     { id: 'griffes', name: 'Bague Griffes', category: 'Bague', meta: 'Argent martelé, émeraude sertie, taille réglable', price: 380, image: 'assets/produits/griffes.jpg', section: 'bagues', stripe: '' }
   ];
   var grid = document.querySelector('#product-grid');
