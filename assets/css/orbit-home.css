@@ -211,9 +211,9 @@ footer nav { justify-self: end; display: flex; gap: 24px; font-size: 11px; }
   .brand small { font-size: 6.5px; }
   .header-actions { font-size: 11px; }
   .hero { min-height: 860px; align-items: start; padding-top: 150px; }
-  .hero-media { --hero-scale: 1.18; }
-  .hero-media img { object-position: 58% center; }
-  .hero-media:hover img { transform: scale(1.18); }
+  .hero-media { --hero-scale: 1.08; }
+  .hero-media img { object-position: 34% center; }
+  .hero-media:hover img { transform: scale(1.08); }
   .hero-shade { background: linear-gradient(0deg, rgba(1,11,8,.92) 0%, rgba(1,11,8,.48) 57%, rgba(1,11,8,.18)); }
   .hero-copy { align-self: start; }
   .hero-copy .eyebrow { max-width: 210px; }
