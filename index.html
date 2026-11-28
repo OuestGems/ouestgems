@@ -50,9 +50,9 @@
 
     <main id="top">
       <section class="hero light-section" aria-labelledby="hero-title">
-        <div class="hero-media" aria-hidden="true">
-          <img src="assets/produits/collection-emeraude-hero.jpg" alt="" fetchpriority="high" />
-        </div>
+        <button class="hero-media" type="button" data-hero-product="bague-branche" aria-label="Découvrir et acheter la Bague Branche">
+          <img src="assets/produits/collection-emeraude-hero.jpg" alt="Bague Branche en argent sertie d’une émeraude rectangulaire" fetchpriority="high" />
+        </button>
         <div class="hero-shade" aria-hidden="true"></div>
         <div class="hero-copy">
           <p class="eyebrow light">Joaillerie contemporaine · Émeraudes de Swat</p>
@@ -64,8 +64,8 @@
         </div>
         <div class="hero-note">
           <span class="note-number">(01)</span>
-          <p class="eyebrow light">LA MAIN D’ÉMERAUDE</p>
-          <p>Un talisman sculptural façonné autour d’une émeraude naturelle de Swat.</p>
+          <p class="eyebrow light">BAGUE BRANCHE</p>
+          <p>Touchez le bijou pour découvrir ses détails et toutes ses vues.</p>
         </div>
         <div class="hero-stamp" aria-hidden="true">PIÈCE<br /><i>manifeste</i></div>
         <div class="scribble" aria-hidden="true">↗</div>
@@ -185,7 +185,10 @@
 
     <dialog class="product-dialog" data-product-dialog>
       <button class="dialog-close" type="button" aria-label="Fermer">×</button>
-      <div class="dialog-media"><img data-dialog-image alt="" /></div>
+      <div class="dialog-media">
+        <img data-dialog-image alt="" />
+        <div class="dialog-gallery" data-dialog-gallery aria-label="Autres vues du bijou"></div>
+      </div>
       <div class="dialog-copy"><p class="eyebrow" data-dialog-category></p><h2 data-dialog-name></h2><p data-dialog-description></p><strong data-dialog-price></strong><button class="button button-dark" type="button" data-add-cart>Ajouter à la sélection</button><a href="mailto:ouestgems.export@gmail.com" class="inline-link">Demander le dossier complet ↗</a></div>
     </dialog>
 

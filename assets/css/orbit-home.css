@@ -52,9 +52,10 @@ button { color: inherit; }
 .inline-link:hover span { transform: translate(3px, -3px); }
 
 .hero { min-height: 100svh; position: relative; display: grid; align-items: center; padding: 100px var(--pad) 36px; overflow: hidden; background: #071f19; }
-.hero-media { position: absolute; inset: 0; }
-.hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 68% center; transform: scale(1.025); animation: heroIn 1.8s cubic-bezier(.22,.61,.36,1) both; }
-.hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(1,11,8,.94) 0%, rgba(1,11,8,.58) 39%, rgba(1,11,8,.08) 72%), linear-gradient(0deg, rgba(1,8,6,.45), transparent 40%); }
+.hero-media { --hero-scale: 1.1; position: absolute; inset: 0; width: 100%; border: 0; padding: 0; background: #071f19; cursor: zoom-in; }
+.hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 72% center; transform: scale(var(--hero-scale)); animation: heroIn 1.8s cubic-bezier(.22,.61,.36,1) both; transition: transform .8s cubic-bezier(.22,.61,.36,1); }
+.hero-media:hover img { transform: scale(1.14); }
+.hero-shade { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(1,11,8,.94) 0%, rgba(1,11,8,.58) 39%, rgba(1,11,8,.08) 72%), linear-gradient(0deg, rgba(1,8,6,.45), transparent 40%); }
 .hero-copy { z-index: 2; color: white; align-self: center; max-width: 830px; padding-top: 40px; }
 .hero-copy h1 { margin: 16px 0 34px; font-weight: 500; font-size: clamp(58px, 7.5vw, 114px); letter-spacing: -.065em; line-height: .84; }
 .hero-copy .marker { color: white; }
@@ -153,8 +154,13 @@ footer nav { justify-self: end; display: flex; gap: 24px; font-size: 11px; }
 .product-dialog[open] { display: grid; }
 .product-dialog::backdrop { background: rgba(0,0,0,.72); backdrop-filter: blur(6px); }
 .dialog-close { position: absolute; z-index: 3; right: 18px; top: 12px; border: 0; background: none; font-size: 35px; cursor: pointer; }
-.dialog-media { min-height: 550px; }
-.dialog-media img { width: 100%; height: 100%; object-fit: cover; }
+.dialog-media { position: relative; min-height: 550px; overflow: hidden; background: #dedbd3; }
+.dialog-media > img { width: 100%; height: 100%; object-fit: cover; }
+.dialog-gallery { position: absolute; z-index: 2; left: 16px; right: 16px; bottom: 16px; display: flex; gap: 8px; overflow-x: auto; padding: 6px; background: rgba(245,242,235,.88); backdrop-filter: blur(8px); }
+.gallery-thumb { flex: 0 0 62px; height: 72px; padding: 0; border: 1px solid transparent; background: #ddd; cursor: pointer; opacity: .72; }
+.gallery-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.gallery-thumb.active { border-color: var(--ink); opacity: 1; }
+.gallery-thumb:hover { opacity: 1; }
 .dialog-copy { padding: clamp(35px, 5vw, 70px); align-self: center; display: grid; gap: 18px; }
 .dialog-copy h2 { font-family: "Instrument Serif"; font-size: 48px; line-height: .9; margin: 0; font-weight: 400; }
 .dialog-copy strong { font-size: 22px; }
@@ -166,7 +172,7 @@ footer nav { justify-self: end; display: flex; gap: 24px; font-size: 11px; }
 .selection-item p { margin: 5px 0 0; font-size: 11px; }
 .selection-empty { font-family: "Instrument Serif"; font-size: 30px; color: rgba(0,0,0,.35); }
 
-@keyframes heroIn { from { opacity: 0; transform: scale(1.1); } to { opacity: 1; transform: scale(1.025); } }
+@keyframes heroIn { from { opacity: 0; transform: scale(calc(var(--hero-scale) + .05)); } to { opacity: 1; transform: scale(var(--hero-scale)); } }
 @keyframes pulse { 50% { transform: scaleX(.35); opacity: .45; } }
 @keyframes orbitSpin { to { transform: rotate(360deg); } }
 @keyframes orbitCounterSpin { from { transform: rotate(var(--counter)); } to { transform: rotate(calc(var(--counter) - 360deg)); } }
@@ -205,7 +211,9 @@ footer nav { justify-self: end; display: flex; gap: 24px; font-size: 11px; }
   .brand small { font-size: 6.5px; }
   .header-actions { font-size: 11px; }
   .hero { min-height: 860px; align-items: start; padding-top: 150px; }
-  .hero-media img { object-position: 64% center; }
+  .hero-media { --hero-scale: 1.18; }
+  .hero-media img { object-position: 58% center; }
+  .hero-media:hover img { transform: scale(1.18); }
   .hero-shade { background: linear-gradient(0deg, rgba(1,11,8,.92) 0%, rgba(1,11,8,.48) 57%, rgba(1,11,8,.18)); }
   .hero-copy { align-self: start; }
   .hero-copy .eyebrow { max-width: 210px; }
@@ -238,7 +246,9 @@ footer nav { justify-self: end; display: flex; gap: 24px; font-size: 11px; }
   footer { grid-template-columns: 1fr; }
   footer nav { justify-self: start; flex-wrap: wrap; }
   .product-dialog[open] { grid-template-columns: 1fr; overflow: auto; }
-  .dialog-media { min-height: 370px; }
+  .dialog-media { min-height: 430px; }
+  .dialog-gallery { left: 8px; right: 8px; bottom: 8px; }
+  .gallery-thumb { flex-basis: 54px; height: 62px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

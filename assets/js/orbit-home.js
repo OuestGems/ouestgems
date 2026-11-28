@@ -1,8 +1,8 @@
 const productData = {
   "pendentif-main": { name: "Pendentif Main d’émeraude", category: "Pièce manifeste", price: "490 €", image: "assets/produits/main.jpg", description: "Un talisman sculptural façonné autour d’une émeraude naturelle au caractère affirmé." },
-  "collier-cage": { name: "Collier Cage spirale", category: "Collier", price: "320 €", image: "assets/produits/cage.jpg", description: "Une spirale d’argent enlace l’émeraude et en révèle les nuances profondes." },
+  "collier-cage": { name: "Collier Cage spirale", category: "Collier", price: "320 €", image: "assets/produits/cage.jpg", gallery: ["assets/produits/cage.jpg", "assets/produits/collier-detail.jpg", "assets/produits/collier-studio.jpg", "assets/produits/collier-porte-lumiere.jpg"], description: "Une spirale d’argent enlace l’émeraude et en révèle les nuances profondes." },
   "pendentif-file": { name: "Pendentif Émeraude filée", category: "Pendentif", price: "410 €", image: "assets/produits/goutte.jpg", description: "Une construction aérienne, dessinée comme un fil continu autour d’une émeraude naturelle." },
-  "bague-branche": { name: "Bague Branche", category: "Bague", price: "540 €", image: "assets/produits/branche.jpg", description: "Une monture en argent aux lignes végétales encadre une émeraude rectangulaire." },
+  "bague-branche": { name: "Bague Branche", category: "Bague", price: "540 €", image: "assets/produits/branche.jpg", gallery: ["assets/produits/branche.jpg", "assets/produits/bague-detail.jpg", "assets/produits/bague-portee-main.jpg", "assets/produits/bague-studio-verticale.jpg", "assets/produits/collection-emeraude-hero.jpg"], description: "Une monture en argent aux lignes végétales encadre une émeraude rectangulaire." },
   "bague-griffes": { name: "Bague Griffes", category: "Bague", price: "380 €", image: "assets/produits/griffes.jpg", description: "Une bague franche et contemporaine, centrée sur la profondeur d’une émeraude rectangulaire." },
   "creation-sur-mesure": { name: "Création sur mesure", category: "Pièce singulière", price: "Sur demande", image: "assets/img/jewelry-hand-emerald-hero.png", description: "Une création imaginée autour de votre émeraude et de votre histoire, accompagnée par la Maison." }
 };
@@ -38,14 +38,31 @@ $$('.menu-panel a').forEach((link) => link.addEventListener("click", closePanels
 function openProduct(id) {
   const product = productData[id];
   dialog.dataset.activeProduct = id;
-  $("[data-dialog-image]").src = product.image;
-  $("[data-dialog-image]").alt = product.name;
+  const images = product.gallery || [product.image];
+  const mainImage = $("[data-dialog-image]");
+  const gallery = $("[data-dialog-gallery]");
+  mainImage.src = images[0];
+  mainImage.alt = `${product.name} — vue 1 sur ${images.length}`;
+  gallery.innerHTML = images.map((image, index) => `<button type="button" class="gallery-thumb${index === 0 ? " active" : ""}" data-gallery-image="${image}" data-gallery-index="${index}" aria-label="Afficher la vue ${index + 1} sur ${images.length}"><img src="${image}" alt="" /></button>`).join("");
   $("[data-dialog-category]").textContent = product.category;
   $("[data-dialog-name]").textContent = product.name;
   $("[data-dialog-description]").textContent = product.description;
   $("[data-dialog-price]").textContent = product.price;
   dialog.showModal();
 }
+
+$("[data-dialog-gallery]").addEventListener("click", (event) => {
+  const button = event.target.closest("[data-gallery-image]");
+  if (!button) return;
+  const product = productData[dialog.dataset.activeProduct];
+  const images = product.gallery || [product.image];
+  const mainImage = $("[data-dialog-image]");
+  mainImage.src = button.dataset.galleryImage;
+  mainImage.alt = `${product.name} — vue ${Number(button.dataset.galleryIndex) + 1} sur ${images.length}`;
+  $$(".gallery-thumb", dialog).forEach((thumb) => thumb.classList.toggle("active", thumb === button));
+});
+
+$("[data-hero-product]").addEventListener("click", (event) => openProduct(event.currentTarget.dataset.heroProduct));
 
 $$('.product-card[data-product]').forEach((card) => {
   $('.card-image', card).addEventListener('click', () => openProduct(card.dataset.product));
