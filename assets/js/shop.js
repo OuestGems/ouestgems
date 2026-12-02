@@ -1,11 +1,11 @@
 (function () {
   'use strict';
   var products = [
-    { id: 'main', name: 'Éléonore', category: 'Pendentif · Pièce manifeste', meta: 'Or ciselé, émeraude naturelle de Swat', price: 330, image: 'assets/produits/main.jpg', section: 'colliers', stripe: '' },
-    { id: 'cage', name: 'Alma', category: 'Collier', meta: 'Argent, émeraude libre dans la cage', price: 320, image: 'assets/produits/cage.jpg', section: 'colliers', stripe: '' },
-    { id: 'goutte', name: 'Diane', category: 'Pendentif', meta: 'Fil d’or, émeraude taille émeraude', price: 360, image: 'assets/produits/goutte.jpg', section: 'colliers', stripe: '' },
-    { id: 'branche', name: 'Apolline', category: 'Bague', meta: 'Argent, monture végétale, émeraude sertie', price: 290, image: 'assets/produits/branche.jpg', section: 'bagues', stripe: '' },
-    { id: 'griffes', name: 'Cassandre', category: 'Pendentif · Pièce manifeste', meta: 'Or sculpté, émeraude naturelle, pièce talismanique', price: 330, image: 'assets/produits/griffes.jpg', section: 'colliers', stripe: '' }
+    { id: 'main', name: 'Éléonore', category: 'Pendentif · Pièce manifeste', meta: 'Or ciselé, émeraude naturelle de Swat', price: 330, image: 'assets/produits/main.jpg', section: 'colliers', stripe: 'https://buy.stripe.com/5kQdR9a6ZekOcB29F008g00' },
+    { id: 'cage', name: 'Alma', category: 'Collier', meta: 'Argent, émeraude libre dans la cage', price: 320, image: 'assets/produits/cage.jpg', section: 'colliers', stripe: 'https://buy.stripe.com/eVq14na6ZgsWeJa5oK08g01' },
+    { id: 'goutte', name: 'Diane', category: 'Pendentif', meta: 'Fil d’or, émeraude taille émeraude', price: 360, image: 'assets/produits/goutte.jpg', section: 'colliers', stripe: 'https://buy.stripe.com/dRm00j7YRa4yeJa04q08g02' },
+    { id: 'branche', name: 'Apolline', category: 'Bague', meta: 'Argent, monture végétale, émeraude sertie', price: 290, image: 'assets/produits/branche.jpg', section: 'bagues', stripe: 'https://buy.stripe.com/eVqfZhenfa4ycB204q08g03' },
+    { id: 'griffes', name: 'Cassandre', category: 'Pendentif · Pièce manifeste', meta: 'Or sculpté, émeraude naturelle, pièce talismanique', price: 330, image: 'assets/produits/griffes.jpg', section: 'colliers', stripe: 'https://buy.stripe.com/28EdR9djbekOeJa04q08g04' }
   ];
   var grid = document.querySelector('#product-grid');
   var panel = document.querySelector('#product-panel');
