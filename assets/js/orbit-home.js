@@ -123,6 +123,11 @@ const flap = $('.envelope-flap');
 const cards = $$('.product-card');
 const progressBar = $('[data-story-progress]');
 
+const collectionJump = $('[data-collection-jump]');
+collectionJump?.addEventListener('change', (event) => {
+  if (event.target.value) window.location.href = event.target.value;
+});
+
 function clamp(value, min = 0, max = 1) { return Math.max(min, Math.min(max, value)); }
 function rangeProgress(value, start, end) { return clamp((value - start) / (end - start)); }
 
