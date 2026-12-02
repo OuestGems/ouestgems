@@ -1,11 +1,11 @@
 (function () {
   'use strict';
   var products = [
-    { id: 'main', name: 'Éléonore', category: 'Pendentif · Pièce manifeste', meta: 'Or ciselé, émeraude naturelle de Swat', price: 490, image: 'assets/produits/main.jpg', section: 'colliers', stripe: '' },
+    { id: 'main', name: 'Éléonore', category: 'Pendentif · Pièce manifeste', meta: 'Or ciselé, émeraude naturelle de Swat', price: 330, image: 'assets/produits/main.jpg', section: 'colliers', stripe: '' },
     { id: 'cage', name: 'Alma', category: 'Collier', meta: 'Argent, émeraude libre dans la cage', price: 320, image: 'assets/produits/cage.jpg', section: 'colliers', stripe: '' },
-    { id: 'goutte', name: 'Diane', category: 'Pendentif', meta: 'Fil d’or, émeraude taille émeraude', price: 410, image: 'assets/produits/goutte.jpg', section: 'colliers', stripe: '' },
-    { id: 'branche', name: 'Apolline', category: 'Bague', meta: 'Argent, monture végétale, émeraude sertie', price: 540, image: 'assets/produits/branche.jpg', section: 'bagues', stripe: '' },
-    { id: 'griffes', name: 'Cassandre', category: 'Pendentif · Pièce manifeste', meta: 'Or sculpté, émeraude naturelle, pièce talismanique', price: 380, image: 'assets/produits/griffes.jpg', section: 'colliers', stripe: '' }
+    { id: 'goutte', name: 'Diane', category: 'Pendentif', meta: 'Fil d’or, émeraude taille émeraude', price: 360, image: 'assets/produits/goutte.jpg', section: 'colliers', stripe: '' },
+    { id: 'branche', name: 'Apolline', category: 'Bague', meta: 'Argent, monture végétale, émeraude sertie', price: 290, image: 'assets/produits/branche.jpg', section: 'bagues', stripe: '' },
+    { id: 'griffes', name: 'Cassandre', category: 'Pendentif · Pièce manifeste', meta: 'Or sculpté, émeraude naturelle, pièce talismanique', price: 330, image: 'assets/produits/griffes.jpg', section: 'colliers', stripe: '' }
   ];
   var grid = document.querySelector('#product-grid');
   var panel = document.querySelector('#product-panel');
