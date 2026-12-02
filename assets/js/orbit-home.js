@@ -116,7 +116,7 @@ function renderSelection(title, ids) {
   }).join('');
 }
 
-$('[data-cart-open]').addEventListener('click', () => { renderSelection('Votre sélection', state.cart); openPanel(selectionPanel); });
+$('[data-cart-open]')?.addEventListener('click', () => { renderSelection('Votre sélection', state.cart); openPanel(selectionPanel); });
 $('[data-favorites-open]')?.addEventListener('click', () => { renderSelection('Vos favoris', [...state.favorites]); openPanel(selectionPanel); });
 
 const story = $('.collection-story');
