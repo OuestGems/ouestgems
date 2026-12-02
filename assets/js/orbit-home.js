@@ -154,7 +154,7 @@ function updateStory() {
     const fan = rangeProgress(progress, .35, .63);
     const spread = rangeProgress(progress, .62, .87);
     cards.forEach((card, index) => {
-      const i = index - 2;
+      const i = index - (cards.length - 1) / 2;
       const fanX = i * 58 * fan;
       const fanY = (190 - Math.abs(i) * 18) * (1 - fan);
       const finalX = i * Math.min(250, innerWidth * .19) * spread;
