@@ -56,11 +56,11 @@ button { color: inherit; }
 .hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 72% center; transform: scale(var(--hero-scale)); animation: heroIn 1.8s cubic-bezier(.22,.61,.36,1) both; transition: transform .8s cubic-bezier(.22,.61,.36,1); }
 .hero-media:hover img { transform: scale(1.14); }
 .hero-shade { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(1,11,8,.94) 0%, rgba(1,11,8,.58) 39%, rgba(1,11,8,.08) 72%), linear-gradient(0deg, rgba(1,8,6,.45), transparent 40%); }
-.holiday-ribbon { position: absolute; z-index: 4; top: 104px; right: var(--pad); width: min(252px, 24vw); padding: 17px 19px 18px; display: grid; gap: 6px; border: 1px solid rgba(211,176,107,.62); background: rgba(7,31,25,.84); color: white; backdrop-filter: blur(10px); box-shadow: 0 16px 42px rgba(0,0,0,.2); }
-.holiday-ribbon span { color: var(--acid); text-transform: uppercase; letter-spacing: .16em; font-size: 8px; }
-.holiday-ribbon strong { font-family: "Instrument Serif", serif; font-size: 28px; font-weight: 400; line-height: .95; }
-.holiday-ribbon small { color: rgba(255,255,255,.82); font-size: 9px; line-height: 1.42; }
-.holiday-ribbon small + small { color: rgba(211,176,107,.96); }
+.holiday-ribbon { position: absolute; z-index: 4; top: 104px; right: var(--pad); width: min(310px, 27vw); padding: 21px 23px 22px; display: grid; gap: 7px; border: 1px solid rgba(211,176,107,.62); background: rgba(7,31,25,.84); color: white; backdrop-filter: blur(10px); box-shadow: 0 16px 42px rgba(0,0,0,.2); }
+.holiday-ribbon span { color: var(--acid); text-transform: uppercase; letter-spacing: .16em; font-size: 9px; }
+.holiday-ribbon strong { font-family: "Instrument Serif", serif; font-size: 36px; font-weight: 400; line-height: .95; }
+.holiday-ribbon small { color: rgba(255,255,255,.86); font-size: 12px; line-height: 1.4; }
+.holiday-ribbon .ribbon-source, .holiday-ribbon .ribbon-certificate { color: rgba(211,176,107,.98); }
 .hero-copy { z-index: 2; color: white; align-self: center; max-width: 830px; padding-top: 40px; }
 .hero-copy h1 { margin: 16px 0 34px; font-weight: 500; font-size: clamp(58px, 7.5vw, 114px); letter-spacing: -.065em; line-height: .84; }
 .hero-copy .marker { color: white; }
@@ -195,7 +195,7 @@ footer nav { justify-self: end; display: flex; gap: 24px; font-size: 11px; }
   .header-actions { gap: 0; }
   .hero-copy h1 { font-size: clamp(53px, 12vw, 82px); max-width: 680px; }
   .hero-note { display: none; }
-  .holiday-ribbon { top: 94px; width: 210px; }
+  .holiday-ribbon { top: 94px; width: 250px; }
   .hero-stamp { right: 8%; top: 24%; }
   .scribble { display: none; }
   .collection-story { height: auto; padding: 100px 0 95px; }
@@ -217,9 +217,10 @@ footer nav { justify-self: end; display: flex; gap: 24px; font-size: 11px; }
 
 @media (max-width: 600px) {
   .announcement { font-size: 7px; text-align: center; padding: 0 12px; }
-  .holiday-ribbon { top: 92px; right: 16px; width: 176px; padding: 11px 12px 12px; gap: 4px; display: grid; }
+  .holiday-ribbon { top: 92px; right: 16px; width: auto; padding: 10px 12px 11px; gap: 2px; display: grid; }
   .holiday-ribbon strong { font-size: 21px; }
-  .holiday-ribbon span, .holiday-ribbon small { font-size: 8px; }
+  .holiday-ribbon span, .holiday-ribbon .ribbon-source, .holiday-ribbon .ribbon-certificate { display: none; }
+  .holiday-ribbon .ribbon-region { font-size: 9px; }
   .site-header { padding-top: 13px; }
   .brand strong { font-size: 20px; }
   .brand small { font-size: 6.5px; }
